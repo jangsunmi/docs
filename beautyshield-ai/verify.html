@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>법규 검증 - BeautyShield AI</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Noto Sans KR', sans-serif; }
+  </style>
+</head>
+<body>
+  <div class="app-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a href="index.html" class="nav-logo">
+          <div class="logo-icon">&#x1F6E1;</div>
+          <span class="gradient-text" style="font-size: 1rem;">BeautyShield</span>
+        </a>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-nav-group">
+          <div class="sidebar-nav-label">Main</div>
+          <a href="dashboard.html" class="sidebar-link">
+            <span class="link-icon">&#x1F3E0;</span> 대시보드
+          </a>
+          <a href="verify.html" class="sidebar-link active">
+            <span class="link-icon">&#x1F50D;</span> 법규 검증
+          </a>
+          <a href="results.html" class="sidebar-link">
+            <span class="link-icon">&#x1F4CB;</span> 검증 결과
+          </a>
+          <a href="pg-documents.html" class="sidebar-link">
+            <span class="link-icon">&#x1F4C4;</span> PG 서류
+          </a>
+        </div>
+        <div class="sidebar-nav-group">
+          <div class="sidebar-nav-label">관리</div>
+          <a href="#" class="sidebar-link"><span class="link-icon">&#x1F4C2;</span> 히스토리</a>
+          <a href="#" class="sidebar-link"><span class="link-icon">&#x1F4CA;</span> 분석</a>
+          <a href="#" class="sidebar-link"><span class="link-icon">&#x2699;&#xFE0F;</span> 설정</a>
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-avatar">JK</div>
+          <div class="sidebar-user-info">
+            <div class="sidebar-user-name">장선미</div>
+            <div class="sidebar-user-plan">Professional Plan</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="topbar">
+        <h1 class="topbar-title">법규 검증</h1>
+        <div class="topbar-actions">
+          <button class="notification-btn">
+            &#x1F514;
+            <span class="notification-dot"></span>
+          </button>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <div class="verify-container">
+
+          <!-- Steps Progress -->
+          <div class="steps-progress">
+            <div class="step active" id="step1">
+              <div class="step-number">1</div>
+              <span class="step-label">입력</span>
+            </div>
+            <div class="step-line" id="line1"></div>
+            <div class="step" id="step2">
+              <div class="step-number">2</div>
+              <span class="step-label">옵션</span>
+            </div>
+            <div class="step-line" id="line2"></div>
+            <div class="step" id="step3">
+              <div class="step-number">3</div>
+              <span class="step-label">검증</span>
+            </div>
+            <div class="step-line" id="line3"></div>
+            <div class="step" id="step4">
+              <div class="step-number">4</div>
+              <span class="step-label">결과</span>
+            </div>
+          </div>
+
+          <!-- Step 1: Input -->
+          <div id="inputStep" class="card card-elevated animate-fadeInUp">
+            <h2 style="font-size: var(--font-size-xl); font-weight: 700; margin-bottom: var(--space-lg); color: var(--gray-800);">
+              광고 문구 입력
+            </h2>
+
+            <!-- Input Method Tabs -->
+            <div class="input-tabs">
+              <button class="input-tab active" data-tab="text" onclick="switchTab('text')">
+                &#x1F4DD; 텍스트 입력
+              </button>
+              <button class="input-tab" data-tab="url" onclick="switchTab('url')">
+                &#x1F517; URL 입력
+              </button>
+              <button class="input-tab" data-tab="file" onclick="switchTab('file')">
+                &#x1F4C1; 파일 업로드
+              </button>
+            </div>
+
+            <!-- Text Input -->
+            <div id="textInput">
+              <textarea class="verify-textarea" id="adTextarea" placeholder="검증할 화장품 광고 문구를 입력하세요...&#10;&#10;예시: 이 크림은 피부 톤을 밝게 하고 주름을 개선하여 젊어 보이는 피부를 만들어 줍니다.">이 안티에이징 크림은 주름을 완전히 제거하고, 피부 나이를 10년 되돌려 줍니다. 임상 시험에서 100% 효과가 입증된 기적의 크림으로, 모든 피부 트러블을 즉시 해결합니다.</textarea>
+              <div class="textarea-footer">
+                <span id="charCount">0 / 5,000자</span>
+                <span>최대 5,000자</span>
+              </div>
+            </div>
+
+            <!-- URL Input -->
+            <div id="urlInput" class="hidden">
+              <div class="url-input-group">
+                <input type="url" class="url-input" placeholder="https://example.com/product-page" />
+                <button class="btn btn-primary">크롤링</button>
+              </div>
+              <p style="font-size: var(--font-size-xs); color: var(--gray-400); margin-top: var(--space-sm);">
+                제품 페이지 URL을 입력하면 자동으로 광고 문구를 추출합니다
+              </p>
+            </div>
+
+            <!-- File Upload -->
+            <div id="fileInput" class="hidden">
+              <div class="file-upload-zone">
+                <div class="file-upload-icon">&#x1F4C1;</div>
+                <h3>파일을 여기에 드래그하세요</h3>
+                <p>또는 클릭하여 파일 선택 (PDF, DOCX, TXT, 이미지)</p>
+              </div>
+            </div>
+
+            <!-- Verification Options -->
+            <div class="verify-options">
+              <h3>&#x2699;&#xFE0F; 검증 옵션</h3>
+              <div class="options-grid">
+                <div class="option-item">
+                  <input type="checkbox" id="opt1" checked>
+                  <label for="opt1">화장품법 검증</label>
+                </div>
+                <div class="option-item">
+                  <input type="checkbox" id="opt2" checked>
+                  <label for="opt2">표시광고법 검증</label>
+                </div>
+                <div class="option-item">
+                  <input type="checkbox" id="opt3" checked>
+                  <label for="opt3">식약처 가이드라인</label>
+                </div>
+                <div class="option-item">
+                  <input type="checkbox" id="opt4">
+                  <label for="opt4">글로벌 규제 (FDA/EU)</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="verify-actions">
+              <button class="btn btn-primary btn-lg" onclick="startVerification()">
+                &#x1F50D; AI 검증 시작
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 3: Loading -->
+          <div id="loadingStep" class="hidden">
+            <div class="card card-elevated">
+              <div class="verify-loading">
+                <div class="loading-spinner"></div>
+                <div class="loading-text">AI가 법규를 검증하고 있습니다...</div>
+                <div class="loading-subtext">화장품법, 표시광고법, 식약처 가이드라인 분석 중</div>
+                <div class="loading-progress">
+                  <div class="loading-progress-bar" id="progressBar"></div>
+                </div>
+                <div id="loadingSteps" style="margin-top: var(--space-lg); text-align: left; max-width: 400px; margin-left: auto; margin-right: auto;">
+                  <div class="activity-item" style="border: none; padding: var(--space-sm) 0;">
+                    <div class="activity-icon success" style="width: 28px; height: 28px; font-size: 0.8rem;">&#x2705;</div>
+                    <div class="activity-info">
+                      <div class="activity-title" style="font-size: var(--font-size-xs);">텍스트 분석 완료</div>
+                    </div>
+                  </div>
+                  <div class="activity-item" style="border: none; padding: var(--space-sm) 0;">
+                    <div class="activity-icon info" style="width: 28px; height: 28px; font-size: 0.8rem;">&#x1F504;</div>
+                    <div class="activity-info">
+                      <div class="activity-title" style="font-size: var(--font-size-xs);">법규 데이터베이스 조회 중...</div>
+                    </div>
+                  </div>
+                  <div class="activity-item" style="border: none; padding: var(--space-sm) 0;">
+                    <div class="activity-icon" style="width: 28px; height: 28px; font-size: 0.8rem; background: var(--gray-100); color: var(--gray-400);">&#x23F3;</div>
+                    <div class="activity-info">
+                      <div class="activity-title" style="font-size: var(--font-size-xs); color: var(--gray-400);">위반 사항 분석 대기 중</div>
+                    </div>
+                  </div>
+                  <div class="activity-item" style="border: none; padding: var(--space-sm) 0;">
+                    <div class="activity-icon" style="width: 28px; height: 28px; font-size: 0.8rem; background: var(--gray-100); color: var(--gray-400);">&#x23F3;</div>
+                    <div class="activity-info">
+                      <div class="activity-title" style="font-size: var(--font-size-xs); color: var(--gray-400);">수정안 생성 대기 중</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/verify.js"></script>
+</body>
+</html>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PG 서류 생성 - BeautyShield AI</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Noto Sans KR', sans-serif; }
+  </style>
+</head>
+<body>
+  <div class="app-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a href="index.html" class="nav-logo">
+          <div class="logo-icon">&#x1F6E1;</div>
+          <span class="gradient-text" style="font-size: 1rem;">BeautyShield</span>
+        </a>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-nav-group">
+          <div class="sidebar-nav-label">Main</div>
+          <a href="dashboard.html" class="sidebar-link"><span class="link-icon">&#x1F3E0;</span> 대시보드</a>
+          <a href="verify.html" class="sidebar-link"><span class="link-icon">&#x1F50D;</span> 법규 검증</a>
+          <a href="results.html" class="sidebar-link"><span class="link-icon">&#x1F4CB;</span> 검증 결과</a>
+          <a href="pg-documents.html" class="sidebar-link active"><span class="link-icon">&#x1F4C4;</span> PG 서류</a>
+        </div>
+        <div class="sidebar-nav-group">
+          <div class="sidebar-nav-label">관리</div>
+          <a href="#" class="sidebar-link"><span class="link-icon">&#x1F4C2;</span> 히스토리</a>
+          <a href="#" class="sidebar-link"><span class="link-icon">&#x1F4CA;</span> 분석</a>
+          <a href="#" class="sidebar-link"><span class="link-icon">&#x2699;&#xFE0F;</span> 설정</a>
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-avatar">JK</div>
+          <div class="sidebar-user-info">
+            <div class="sidebar-user-name">장선미</div>
+            <div class="sidebar-user-plan">Professional Plan</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="topbar">
+        <h1 class="topbar-title">PG 서류 생성</h1>
+        <div class="topbar-actions">
+          <button class="notification-btn">
+            &#x1F514;
+            <span class="notification-dot"></span>
+          </button>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <div class="pg-container">
+
+          <!-- Step 1: Select Verification -->
+          <div class="pg-step-card card card-elevated">
+            <div class="pg-step-header">
+              <div class="pg-step-number">1</div>
+              <div class="pg-step-title">검증 결과 선택</div>
+            </div>
+
+            <div class="verification-select-list">
+              <label class="verification-select-item selected">
+                <input type="radio" name="verification" checked>
+                <div style="flex: 1;">
+                  <div style="font-weight: 600; color: var(--gray-800); font-size: var(--font-size-sm);">
+                    "안티에이징 크림" 광고 검증
+                  </div>
+                  <div style="font-size: var(--font-size-xs); color: var(--gray-500); margin-top: 2px;">
+                    BS-2026-0215-001 | 2026.02.15 | 수정 완료
+                  </div>
+                </div>
+                <span class="badge badge-success">통과</span>
+              </label>
+
+              <label class="verification-select-item">
+                <input type="radio" name="verification">
+                <div style="flex: 1;">
+                  <div style="font-weight: 600; color: var(--gray-800); font-size: var(--font-size-sm);">
+                    "자연 유래 보습 로션" 광고 검증
+                  </div>
+                  <div style="font-size: var(--font-size-xs); color: var(--gray-500); margin-top: 2px;">
+                    BS-2026-0214-003 | 2026.02.14 | 통과
+                  </div>
+                </div>
+                <span class="badge badge-success">통과</span>
+              </label>
+
+              <label class="verification-select-item">
+                <input type="radio" name="verification">
+                <div style="flex: 1;">
+                  <div style="font-weight: 600; color: var(--gray-800); font-size: var(--font-size-sm);">
+                    "비타민C 세럼" 광고 검증
+                  </div>
+                  <div style="font-size: var(--font-size-xs); color: var(--gray-500); margin-top: 2px;">
+                    BS-2026-0213-007 | 2026.02.13 | 통과
+                  </div>
+                </div>
+                <span class="badge badge-success">통과</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Step 2: Select PG Provider -->
+          <div class="pg-step-card card card-elevated">
+            <div class="pg-step-header">
+              <div class="pg-step-number">2</div>
+              <div class="pg-step-title">PG사 선택</div>
+            </div>
+
+            <div class="pg-providers-grid">
+              <div class="pg-provider-card selected" onclick="selectProvider(this)">
+                <div class="pg-provider-logo">&#x1F4B3;</div>
+                <div class="pg-provider-name">토스페이먼츠</div>
+              </div>
+              <div class="pg-provider-card" onclick="selectProvider(this)">
+                <div class="pg-provider-logo">&#x1F3E6;</div>
+                <div class="pg-provider-name">KG이니시스</div>
+              </div>
+              <div class="pg-provider-card" onclick="selectProvider(this)">
+                <div class="pg-provider-logo">&#x1F4B1;</div>
+                <div class="pg-provider-name">NHN KCP</div>
+              </div>
+              <div class="pg-provider-card" onclick="selectProvider(this)">
+                <div class="pg-provider-logo">&#x1F4B0;</div>
+                <div class="pg-provider-name">카카오페이</div>
+              </div>
+              <div class="pg-provider-card" onclick="selectProvider(this)">
+                <div class="pg-provider-logo">&#x1F3AF;</div>
+                <div class="pg-provider-name">네이버페이</div>
+              </div>
+              <div class="pg-provider-card" onclick="selectProvider(this)">
+                <div class="pg-provider-logo">&#x1F4B8;</div>
+                <div class="pg-provider-name">NICE페이먼츠</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Document Options -->
+          <div class="pg-step-card card card-elevated">
+            <div class="pg-step-header">
+              <div class="pg-step-number">3</div>
+              <div class="pg-step-title">서류 옵션</div>
+            </div>
+
+            <div class="doc-options-grid">
+              <div class="doc-option">
+                <input type="checkbox" id="doc1" checked>
+                <label for="doc1">법규 검증 리포트</label>
+              </div>
+              <div class="doc-option">
+                <input type="checkbox" id="doc2" checked>
+                <label for="doc2">광고 문구 적합성 확인서</label>
+              </div>
+              <div class="doc-option">
+                <input type="checkbox" id="doc3" checked>
+                <label for="doc3">화장품 표시광고 준수 확인서</label>
+              </div>
+              <div class="doc-option">
+                <input type="checkbox" id="doc4">
+                <label for="doc4">성분 안전성 증명서</label>
+              </div>
+              <div class="doc-option">
+                <input type="checkbox" id="doc5">
+                <label for="doc5">기능성 화장품 심사 결과</label>
+              </div>
+              <div class="doc-option">
+                <input type="checkbox" id="doc6">
+                <label for="doc6">수출용 영문 리포트</label>
+              </div>
+            </div>
+
+            <!-- Preview Panel -->
+            <div class="preview-panel">
+              <div class="preview-header">
+                <span class="preview-title">&#x1F4C4; 서류 미리보기</span>
+                <button class="btn btn-ghost btn-sm">&#x1F50D; 전체보기</button>
+              </div>
+              <div class="preview-content">
+                <div style="text-align: center; margin-bottom: var(--space-lg);">
+                  <strong style="font-size: var(--font-size-lg); color: var(--gray-800);">화장품 표시광고 법규 검증 리포트</strong>
+                  <br>
+                  <span style="color: var(--gray-400);">BeautyShield AI Verification Report</span>
+                </div>
+                <hr style="border: none; border-top: 1px solid var(--gray-200); margin: var(--space-md) 0;">
+                <table style="width: 100%; font-size: var(--font-size-sm);">
+                  <tr>
+                    <td style="padding: 4px 0; color: var(--gray-500); width: 140px;"><strong>검증 ID</strong></td>
+                    <td style="padding: 4px 0;">BS-2026-0215-001</td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 4px 0; color: var(--gray-500);"><strong>검증일</strong></td>
+                    <td style="padding: 4px 0;">2026년 2월 15일</td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 4px 0; color: var(--gray-500);"><strong>제품명</strong></td>
+                    <td style="padding: 4px 0;">안티에이징 크림</td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 4px 0; color: var(--gray-500);"><strong>검증 결과</strong></td>
+                    <td style="padding: 4px 0;"><span class="badge badge-success">수정 후 적합</span></td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 4px 0; color: var(--gray-500);"><strong>대상 PG사</strong></td>
+                    <td style="padding: 4px 0;">토스페이먼츠</td>
+                  </tr>
+                </table>
+                <hr style="border: none; border-top: 1px solid var(--gray-200); margin: var(--space-md) 0;">
+                <p><strong>1. 검증 요약</strong></p>
+                <p>본 리포트는 "안티에이징 크림" 제품의 광고 문구에 대한 법규 검증 결과를 포함합니다. 총 50개 항목을 검증하였으며, 6건의 위반 사항이 발견되어 모두 수정 완료되었습니다.</p>
+                <p style="margin-top: var(--space-sm);"><strong>2. 적용 법규</strong></p>
+                <p>- 화장품법 제13조<br>- 표시광고의 공정화에 관한 법률 제3조<br>- 식약처 화장품 광고 가이드라인</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Generate Actions -->
+          <div class="pg-actions">
+            <button class="btn btn-secondary btn-lg" onclick="window.history.back()">&#x2190; 이전</button>
+            <button class="btn btn-primary btn-lg" id="generateBtn" onclick="generateDocuments()">
+              &#x1F4C4; 서류 생성하기
+            </button>
+          </div>
+
+          <!-- Generation Loading (hidden by default) -->
+          <div id="generateLoading" class="hidden" style="margin-top: var(--space-xl);">
+            <div class="card card-elevated">
+              <div class="verify-loading">
+                <div class="loading-spinner"></div>
+                <div class="loading-text">PG 서류를 생성하고 있습니다...</div>
+                <div class="loading-subtext">토스페이먼츠 심사 양식에 맞춰 문서를 작성 중</div>
+                <div class="loading-progress">
+                  <div class="loading-progress-bar" id="pgProgressBar"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Generation Complete (hidden by default) -->
+          <div id="generateComplete" class="hidden" style="margin-top: var(--space-xl);">
+            <div class="card card-elevated" style="padding: var(--space-xl); text-align: center;">
+              <div style="font-size: 3rem; margin-bottom: var(--space-md);">&#x2705;</div>
+              <h3 style="font-size: var(--font-size-xl); font-weight: 700; margin-bottom: var(--space-sm); color: var(--gray-800);">
+                서류 생성 완료!
+              </h3>
+              <p style="color: var(--gray-500); margin-bottom: var(--space-xl);">
+                3개의 서류가 성공적으로 생성되었습니다
+              </p>
+
+              <div style="display: flex; flex-direction: column; gap: var(--space-sm); max-width: 500px; margin: 0 auto var(--space-xl);">
+                <div class="card card-outlined" style="padding: var(--space-md); display: flex; align-items: center; justify-content: space-between;">
+                  <div style="display: flex; align-items: center; gap: var(--space-md);">
+                    <span style="font-size: 1.5rem;">&#x1F4C4;</span>
+                    <div style="text-align: left;">
+                      <div style="font-weight: 600; font-size: var(--font-size-sm);">법규 검증 리포트.pdf</div>
+                      <div style="font-size: var(--font-size-xs); color: var(--gray-400);">2.3MB</div>
+                    </div>
+                  </div>
+                  <button class="btn btn-outline btn-sm">&#x1F4E5; 다운로드</button>
+                </div>
+
+                <div class="card card-outlined" style="padding: var(--space-md); display: flex; align-items: center; justify-content: space-between;">
+                  <div style="display: flex; align-items: center; gap: var(--space-md);">
+                    <span style="font-size: 1.5rem;">&#x1F4C4;</span>
+                    <div style="text-align: left;">
+                      <div style="font-weight: 600; font-size: var(--font-size-sm);">광고 문구 적합성 확인서.pdf</div>
+                      <div style="font-size: var(--font-size-xs); color: var(--gray-400);">1.1MB</div>
+                    </div>
+                  </div>
+                  <button class="btn btn-outline btn-sm">&#x1F4E5; 다운로드</button>
+                </div>
+
+                <div class="card card-outlined" style="padding: var(--space-md); display: flex; align-items: center; justify-content: space-between;">
+                  <div style="display: flex; align-items: center; gap: var(--space-md);">
+                    <span style="font-size: 1.5rem;">&#x1F4C4;</span>
+                    <div style="text-align: left;">
+                      <div style="font-weight: 600; font-size: var(--font-size-sm);">화장품 표시광고 준수 확인서.pdf</div>
+                      <div style="font-size: var(--font-size-xs); color: var(--gray-400);">0.8MB</div>
+                    </div>
+                  </div>
+                  <button class="btn btn-outline btn-sm">&#x1F4E5; 다운로드</button>
+                </div>
+              </div>
+
+              <div style="display: flex; gap: var(--space-md); justify-content: center;">
+                <button class="btn btn-secondary">&#x1F4E7; 이메일 전송</button>
+                <button class="btn btn-primary">&#x1F4E5; 전체 다운로드</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/pg-documents.js"></script>
+</body>
+</html>

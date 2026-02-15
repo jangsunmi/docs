@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>대시보드 - BeautyShield AI</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    body { font-family: 'Noto Sans KR', sans-serif; }
+  </style>
+</head>
+<body>
+  <div class="app-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a href="index.html" class="nav-logo">
+          <div class="logo-icon">&#x1F6E1;</div>
+          <span class="gradient-text" style="font-size: 1rem;">BeautyShield</span>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-nav-group">
+          <div class="sidebar-nav-label">Main</div>
+          <a href="dashboard.html" class="sidebar-link active">
+            <span class="link-icon">&#x1F3E0;</span> 대시보드
+          </a>
+          <a href="verify.html" class="sidebar-link">
+            <span class="link-icon">&#x1F50D;</span> 법규 검증
+          </a>
+          <a href="results.html" class="sidebar-link">
+            <span class="link-icon">&#x1F4CB;</span> 검증 결과
+          </a>
+          <a href="pg-documents.html" class="sidebar-link">
+            <span class="link-icon">&#x1F4C4;</span> PG 서류
+          </a>
+        </div>
+        <div class="sidebar-nav-group">
+          <div class="sidebar-nav-label">관리</div>
+          <a href="#" class="sidebar-link">
+            <span class="link-icon">&#x1F4C2;</span> 히스토리
+          </a>
+          <a href="#" class="sidebar-link">
+            <span class="link-icon">&#x1F4CA;</span> 분석
+          </a>
+          <a href="#" class="sidebar-link">
+            <span class="link-icon">&#x2699;&#xFE0F;</span> 설정
+          </a>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-avatar">JK</div>
+          <div class="sidebar-user-info">
+            <div class="sidebar-user-name">장선미</div>
+            <div class="sidebar-user-plan">Professional Plan</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <h1 class="topbar-title">대시보드</h1>
+        <div class="topbar-actions">
+          <button class="notification-btn">
+            &#x1F514;
+            <span class="notification-dot"></span>
+          </button>
+          <a href="verify.html" class="btn btn-primary btn-sm">+ 새 검증</a>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <div class="page-content">
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+          <div class="stat-card card card-elevated">
+            <div class="stat-info">
+              <h3>총 검증 수</h3>
+              <div class="stat-value">1,247</div>
+              <div class="stat-change positive">&#x2191; 12.5% 이번 달</div>
+            </div>
+            <div class="stat-icon pink">&#x1F50D;</div>
+          </div>
+          <div class="stat-card card card-elevated">
+            <div class="stat-info">
+              <h3>통과율</h3>
+              <div class="stat-value">87.3%</div>
+              <div class="stat-change positive">&#x2191; 3.2% 이번 달</div>
+            </div>
+            <div class="stat-icon green">&#x2705;</div>
+          </div>
+          <div class="stat-card card card-elevated">
+            <div class="stat-info">
+              <h3>위반 발견</h3>
+              <div class="stat-value">158</div>
+              <div class="stat-change negative">&#x2193; 8.1% 이번 달</div>
+            </div>
+            <div class="stat-icon purple">&#x26A0;&#xFE0F;</div>
+          </div>
+          <div class="stat-card card card-elevated">
+            <div class="stat-info">
+              <h3>절감 비용</h3>
+              <div class="stat-value">&#8361;4.2M</div>
+              <div class="stat-change positive">&#x2191; 25% 이번 달</div>
+            </div>
+            <div class="stat-icon blue">&#x1F4B0;</div>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+          <a href="verify.html" class="quick-action-card card card-elevated">
+            <div class="quick-action-icon">&#x1F4DD;</div>
+            <div>
+              <h3>텍스트 검증</h3>
+              <p>광고 문구를 직접 입력하여 검증</p>
+            </div>
+          </a>
+          <a href="verify.html" class="quick-action-card card card-elevated">
+            <div class="quick-action-icon">&#x1F517;</div>
+            <div>
+              <h3>URL 검증</h3>
+              <p>웹페이지 URL로 자동 검증</p>
+            </div>
+          </a>
+          <a href="pg-documents.html" class="quick-action-card card card-elevated">
+            <div class="quick-action-icon">&#x1F4C4;</div>
+            <div>
+              <h3>PG 서류 생성</h3>
+              <p>검증 결과로 서류 자동 생성</p>
+            </div>
+          </a>
+        </div>
+
+        <!-- Charts -->
+        <div class="charts-grid">
+          <div class="chart-card card card-elevated">
+            <div class="chart-header">
+              <h3 class="chart-title">월별 검증 추이</h3>
+              <select style="padding: 0.375rem 0.75rem; border: 1px solid var(--gray-200); border-radius: var(--radius-md); font-size: var(--font-size-sm);">
+                <option>최근 6개월</option>
+                <option>최근 12개월</option>
+              </select>
+            </div>
+            <div class="chart-container">
+              <canvas id="lineChart"></canvas>
+            </div>
+          </div>
+          <div class="chart-card card card-elevated">
+            <div class="chart-header">
+              <h3 class="chart-title">위반 유형 분포</h3>
+            </div>
+            <div class="chart-container">
+              <canvas id="doughnutChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="activity-list card card-elevated">
+          <div class="activity-header">
+            <h3>최근 검증 내역</h3>
+            <a href="#" class="btn btn-ghost btn-sm">전체 보기 &#x2192;</a>
+          </div>
+
+          <div class="activity-item">
+            <div class="activity-icon success">&#x2705;</div>
+            <div class="activity-info">
+              <div class="activity-title">"피부 톤 개선 에센스" 검증 통과</div>
+              <div class="activity-desc">모든 법규 준수 확인 - 44개 항목 통과</div>
+            </div>
+            <div class="activity-time">5분 전</div>
+          </div>
+
+          <div class="activity-item">
+            <div class="activity-icon warning">&#x26A0;&#xFE0F;</div>
+            <div class="activity-info">
+              <div class="activity-title">"주름 완전 제거 크림" 수정 필요</div>
+              <div class="activity-desc">과대광고 위반 2건, 표현 수정 권장</div>
+            </div>
+            <div class="activity-time">23분 전</div>
+          </div>
+
+          <div class="activity-item">
+            <div class="activity-icon danger">&#x274C;</div>
+            <div class="activity-info">
+              <div class="activity-title">"100% 암 예방 선크림" 위반 발견</div>
+              <div class="activity-desc">의약품 효능 표방 - 즉시 수정 필요</div>
+            </div>
+            <div class="activity-time">1시간 전</div>
+          </div>
+
+          <div class="activity-item">
+            <div class="activity-icon success">&#x2705;</div>
+            <div class="activity-info">
+              <div class="activity-title">"자연 유래 보습 로션" 검증 통과</div>
+              <div class="activity-desc">모든 법규 준수 확인</div>
+            </div>
+            <div class="activity-time">2시간 전</div>
+          </div>
+
+          <div class="activity-item">
+            <div class="activity-icon info">&#x1F4C4;</div>
+            <div class="activity-info">
+              <div class="activity-title">PG 서류 생성 완료</div>
+              <div class="activity-desc">토스페이먼츠 심사용 서류 다운로드 가능</div>
+            </div>
+            <div class="activity-time">3시간 전</div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
